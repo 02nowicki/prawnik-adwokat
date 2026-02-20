@@ -384,7 +384,10 @@ const services = [
           <!-- Contact Form -->
           <div class="bg-[#1a2744] rounded-xl p-8">
             <h3 class="font-serif text-2xl text-white font-semibold mb-8">Wyślij Wiadomość</h3>
-            <form class="space-y-5" action="#" method="POST">
+            <div id="form-success" class="hidden bg-green-500/20 border border-green-500/40 rounded-lg p-5 text-green-300 text-sm text-center mb-5">
+              Dziękujemy! Wiadomość została wysłana. Skontaktujemy się wkrótce.
+            </div>
+            <form id="contact-form" class="space-y-5" novalidate>
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="name" class="block text-gray-300 text-sm font-medium mb-2">Imię i Nazwisko</label>
@@ -513,6 +516,18 @@ const services = [
       // Close menu on link click
       menu?.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => menu.classList.add('hidden'));
+      });
+      // Contact form - show success message (static site, no backend)
+      const form = document.getElementById('contact-form') as HTMLFormElement | null;
+      const successMsg = document.getElementById('form-success');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (form.checkValidity()) {
+          form.classList.add('hidden');
+          successMsg?.classList.remove('hidden');
+        } else {
+          form.reportValidity();
+        }
       });
     </script>
   </body>

@@ -1,5 +1,2 @@
-/*
-  Cloudflare Pages SPA redirect support
-  For static Astro sites, redirect 404s to index
-*/
-/* /index.html 200 */
+# Cloudflare Pages - static Astro site
+# No SPA redirects needed for static output
